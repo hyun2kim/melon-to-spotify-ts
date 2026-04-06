@@ -265,6 +265,21 @@ const cancelMatching = () => {
 
 ---
 
+## 보안 고려사항
+
+### 배치 엔드포인트 남용 방지
+- `/api/spotify/search`는 비인증으로 설계되어 있어, 누구나 Spotify 검색 프록시로 악용 가능
+- **대응**: IP당 분당 30회 Rate Limit 적용
+- 서버 측에서 `MAX_SONGS_PER_REQUEST = 5` 검증으로 대량 요청 차단
+
+### Spotify API 할당량 보호
+- 클라이언트 배치 처리로 인해 요청 수가 증가하므로, 악의적 사용자가 API 할당량을 소진시킬 수 있음
+- **대응**: Rate Limiting + 429 응답 시 클라이언트가 Retry-After만큼 대기
+
+### 요청 검증
+- `songs` 배열의 각 항목을 zod 스키마로 검증 (title, artist, album 필드 존재 여부 + 문자열 길이 제한)
+- 빈 배열이나 비정상 데이터 차단
+
 ## 성능 예측
 
 | 곡 수 | 배치(3곡) | 동시2 기준 사이클 | 예상 시간 |

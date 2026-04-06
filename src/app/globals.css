@@ -3,25 +3,31 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* iOS safe area 대응 */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* 모바일 터치 하이라이트 제거 */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 모바일 스크롤 성능 */
+.overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 입력 필드 iOS 줌 방지 (16px 이상) */
+input[type="url"] {
+  font-size: 16px;
 }
